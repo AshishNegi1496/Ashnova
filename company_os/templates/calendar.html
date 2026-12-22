@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Calendar{% endblock %}
+{% block main %}
+<h1>Content calendar</h1>
+{% if items %}
+<ul class="rows">
+  {% for i in items %}
+  <li>{% if i.latest_action %}<a href="/approvals/{{ i.latest_action }}">{% else %}<div>{% endif %}<span><b>{{ i.title }}</b><small>{{ i.planned_for|when }} · {{ i.channel_name }}</small></span><span class="tag {{ i.status }}">{{ i.status|words }}</span>{% if i.latest_action %}</a>{% else %}</div>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% else %}<p class="quiet">Nothing is planned. The Content Strategist fills this once an AI model is connected.</p>{% endif %}
+{% endblock %}

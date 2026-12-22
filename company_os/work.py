@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 
-from . import actions, activity, clock, control
+from . import actions, activity, calendar, clock, control, research
 
 NEEDS = {
     "research.market": "a language model",
@@ -43,6 +43,22 @@ class Desk:
     def propose(self, **action) -> int:
         self.checkpoint()
         return actions.propose(self.__conn, agent=self.agent, **action)
+
+    def claim(self, **claim) -> int:
+        self.checkpoint()
+        return research.add_claim(self.__conn, agent=self.agent, **claim)
+
+    def plan_content(self, **item) -> int:
+        self.checkpoint()
+        return calendar.plan(self.__conn, agent=self.agent, **item)
+
+    def write_content(self, item_id: int, text: str) -> None:
+        self.checkpoint()
+        calendar.write(self.__conn, agent=self.agent, item_id=item_id, text=text)
+
+    def submit_content(self, item_id: int, target: str, reason: str) -> int:
+        self.checkpoint()
+        return calendar.submit(self.__conn, agent=self.agent, item_id=item_id, target=target, reason=reason)
 
     def spend(self, what: str, amount_paise: int) -> None:
         self.checkpoint()

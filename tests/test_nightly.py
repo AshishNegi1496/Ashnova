@@ -135,7 +135,8 @@ def test_agents_get_no_way_to_decide(conn, time, backups, handler):
     handler(agent)
     time.kolkata(22, 22)
     nightly.step(conn, backups)
-    assert seen["public"] == {"agent", "backups", "checkpoint", "deadline", "note", "propose", "run_id", "spend"}
+    assert seen["public"] == {"agent", "backups", "checkpoint", "deadline", "note", "propose", "run_id", "spend",
+                              "claim", "plan_content", "write_content", "submit_content"}
     assert conn.execute("SELECT status FROM actions").fetchone()[0] == "waiting"
     assert actions.dispatch_due(conn) == 0
 

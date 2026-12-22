@@ -10,7 +10,7 @@
 <header>
   <strong>Ashnova</strong>
   <nav>
-    {% for path, key, label in [("/", "home", "Home"), ("/approvals", "approvals", "Approvals"), ("/team", "team", "Team"), ("/activity", "activity", "Activity")] %}
+    {% for path, key, label in [("/", "home", "Home"), ("/approvals", "approvals", "Approvals"), ("/research", "research", "Research"), ("/calendar", "calendar", "Calendar"), ("/team", "team", "Team"), ("/activity", "activity", "Activity")] %}
     <a href="{{ path }}"{% if here == key or (key == "approvals" and here == "approval") %} aria-current="page"{% endif %}>{{ label }}{% if key == "approvals" and waiting_count %} <span class="count">{{ waiting_count }}</span>{% endif %}</a>
     {% endfor %}
   </nav>

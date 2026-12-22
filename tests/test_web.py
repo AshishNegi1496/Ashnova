@@ -27,7 +27,7 @@ def csrf(client):
 
 def test_every_page_needs_sign_in(anonymous, conn):
     action_id = draft(conn)
-    for path in ("/", "/approvals", f"/approvals/{action_id}", "/team", "/activity"):
+    for path in ("/", "/approvals", f"/approvals/{action_id}", "/team", "/activity", "/research", "/calendar"):
         assert anonymous.get(path).headers["location"] == "/sign-in"
     for path in (f"/approvals/{action_id}/decide", "/resume", "/pause", "/budget", "/team/sales"):
         assert anonymous.post(path, data={"decision": "approve", "seen": "x"}).headers["location"] == "/sign-in"
@@ -37,7 +37,7 @@ def test_every_page_needs_sign_in(anonymous, conn):
 
 def test_pages_open(client, conn):
     action_id = draft(conn)
-    for path in ("/", "/approvals", f"/approvals/{action_id}", "/team", "/activity", "/style.css"):
+    for path in ("/", "/approvals", f"/approvals/{action_id}", "/team", "/activity", "/research", "/calendar", "/style.css"):
         assert client.get(path).status_code == 200
 
 

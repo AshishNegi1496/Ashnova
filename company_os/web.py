@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
-from . import actions, activity, clock, control, owner
+from . import actions, activity, calendar, clock, control, owner, research
 from .connectors import registry
 from .db import connect
 
@@ -20,6 +20,7 @@ STATUS_WORDS = {
     "rehearsed": "Rehearsed, not sent", "done": "Sent", "failed": "Failed", "needs_check": "Check by hand",
     "queued": "Queued", "running": "Running", "blocked": "Could not start", "skipped": "Skipped",
     "finished": "Finished", "missed": "Missed",
+    "guess": "Guess", "sourced": "Sourced", "disputed": "Disputed", "idea": "Idea", "draft": "Draft",
 }
 TASK_WORDS = STATUS_WORDS | {"done": "Finished"}
 
@@ -194,6 +195,14 @@ def create_app(db_path: Path) -> FastAPI:
     def resume(conn: Db, who: OwnerForm):
         control.resume(conn, who)
         return RedirectResponse("/", 303)
+
+    @app.get("/research")
+    def research_page(request: Request, conn: Db, who: Owner):
+        return page(request, conn, who, "research", topics=research.topics(conn))
+
+    @app.get("/calendar")
+    def calendar_page(request: Request, conn: Db, who: Owner):
+        return page(request, conn, who, "calendar", items=calendar.upcoming(conn))
 
     @app.get("/team")
     def team(request: Request, conn: Db, who: Owner):

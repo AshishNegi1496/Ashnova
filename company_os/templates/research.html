@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Research{% endblock %}
+{% block main %}
+<h1>Research</h1>
+<p class="quiet">A claim with no supporting source is a guess. Sources are recorded as the agent read them, so open the link before you rely on one.</p>
+{% for topic, claims in topics %}
+<h2>{{ topic }}</h2>
+<ul class="rows">
+  {% for c in claims %}
+  <li><div><span><b>{{ c.statement }}</b>
+    {% for s in c.sources %}<small class="source">{{ "Supports" if s.supports else "Contradicts" }}: “{{ s.quote }}” <a href="{{ s.url }}" rel="noreferrer noopener" target="_blank">{{ s.title }}</a>, read {{ s.read_on|when }}</small>{% endfor %}
+  </span><span class="tag {{ c.status }}">{{ c.status|words }}{% if c.status != "guess" %}, {{ c.confidence }} confidence{% endif %}</span></div></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="quiet">No research yet. The Market Research Agent starts once an AI model is connected.</p>
+{% endfor %}
+{% endblock %}
