@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{% if waiting_count %}{{ waiting_count }} {{ "thing needs" if waiting_count == 1 else "things need" }} you{% else %}Nothing needs you{% endif %}</h1>
+{% if waiting %}
+<ul class="rows">
+  {% for a in waiting %}
+  <li><a href="/approvals/{{ a.id }}"><span><b>{{ a.title }}</b><small>{{ a.agent_name }} · to {{ a.target }}</small></span><span class="tag {{ a.status }}">{{ a.status|words }}</span></a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>{% if run %}{{ "Last rehearsal" if run.kind == "rehearsal" else "Tonight" if run.status == "running" else "Last night" }}{% else %}Nights{% endif %}</h2>
+{% if run %}
+<p class="quiet">{% if run.status == "missed" %}The worker was not running on {{ run.night }}, so nothing was done.{% else %}{{ run.status|words }}. Started {{ run.started_at|when }}{% if run.ended_at %}, ended {{ run.ended_at|when }}{% endif %}.{% endif %}</p>
+<ul class="rows">
+  {% for t in tasks %}
+  <li><div><span><b>{{ t.title }}</b><small>{{ t.agent_name }}{% if t.note %} · {{ t.note }}{% endif %}</small></span><span class="tag {{ t.status }}">{{ t.status|task_words }}</span></div></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="quiet">No night has run yet. The first one starts at 10 PM once the worker is running.</p>
+{% endif %}
+
+<div class="pair">
+  <section>
+    <h2>Worker</h2>
+    <p>{% if alive %}Running. Last seen {{ seen|when }}.{% elif seen %}Not seen since {{ seen|when }}. A long task can cause this; otherwise start it again.{% else %}Not started yet.{% endif %}</p>
+  </section>
+  <section>
+    <h2>Spending this month</h2>
+    <p>₹{{ "{:,.0f}".format(budget.spent) }} of ₹{{ "{:,.0f}".format(budget.limit) }}{% if not budget.limit %}. Nothing that costs money can run.{% endif %}</p>
+    <form method="post" action="/budget" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label for="rupees">Monthly limit, ₹</label>
+      <input id="rupees" name="rupees" type="number" min="0" max="10000000" required value="{{ budget.limit|int }}">
+      <button>Save</button>
+    </form>
+  </section>
+</div>
+
+<h2>Latest activity</h2>
+<ul class="log">
+  {% for e in log %}<li><time>{{ e.at|when }}</time> {{ e.summary }}</li>{% endfor %}
+</ul>
+{% endblock %}

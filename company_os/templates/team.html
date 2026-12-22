@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Team{% endblock %}
+{% block main %}
+<h1>Team</h1>
+<p class="quiet">The CEO reports to you. Pausing a department stops its work and holds what it wanted to send.</p>
+{% for d, agents in departments %}
+<section class="dept">
+  <div class="head"><h2>{{ d.name }}</h2>
+  <form method="post" action="/team/{{ d.key }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="paused" value="{{ "no" if d.paused else "yes" }}"><button aria-label="{{ "Resume" if d.paused else "Pause" }} {{ d.name }}">{{ "Resume" if d.paused else "Pause" }}</button></form></div>
+  <ul class="rows">
+    {% for a in agents %}<li><div><span><b>{{ a.name }}</b><small>{{ a.charter }}{% if a.manager %} Reports to the {{ a.manager }}.{% endif %}</small></span><span class="tag">{{ "Paused" if d.paused else "Stage %d"|format(a.stage) }}</span></div></li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

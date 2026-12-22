@@ -1,0 +1,31 @@
+[project]
+name = "company-os"
+version = "0.1.0"
+description = "A company operating system: agents propose, the owner decides, everything is logged."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.18",
+    "tzdata",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx2>=2"]
+
+[project.scripts]
+company-os = "company_os.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["company_os*"]
+
+[tool.setuptools.package-data]
+company_os = ["templates/*", "migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

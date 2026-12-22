@@ -1,0 +1,44 @@
+:root { color-scheme: light dark;
+  --page: light-dark(#f7f8f7, #141817); --panel: light-dark(#fff, #1c2220); --ink: light-dark(#17201d, #e7ecea);
+  --quiet: light-dark(#5a6663, #9aa7a3); --line: light-dark(#dde3e0, #303936); --accent: light-dark(#0b6b57, #5cc7ae);
+  --on-accent: light-dark(#fff, #0d1a16); --warn: light-dark(#8a4b00, #f0b35e); --warn-bg: light-dark(#fff1da, #38290f);
+  --bad: light-dark(#a3271c, #f28b80); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .75rem max(1rem, calc(50% - 25rem)); background: var(--panel); border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-right: auto; }
+nav a { color: var(--quiet); text-decoration: none; padding: .35rem 0; }
+nav a[aria-current] { color: var(--ink); box-shadow: 0 2px var(--accent); }
+.count { background: var(--warn-bg); color: var(--warn); border-radius: 1rem; padding: 0 .5rem; font-size: .85rem; }
+main, footer { max-width: 50rem; margin: 0 auto; padding: 1rem; }
+.narrow { max-width: 24rem; padding-top: 15vh; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 1rem 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; } h3 { font-size: .9rem; color: var(--quiet); margin: 1rem 0 .15rem; font-weight: 600; }
+a { color: var(--accent); }
+.quiet, small, time { color: var(--quiet); }
+small { font-size: .875rem; }
+.rows { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+.rows li + li { border-top: 1px solid var(--line); }
+.rows li > * { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem; color: inherit; text-decoration: none; }
+.rows a:hover b { text-decoration: underline; }
+.rows b { display: block; font-weight: 600; } .rows span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.tag { flex: none; font-size: .85rem; color: var(--quiet); }
+.tag.waiting, .tag.needs_check, .tag.blocked, .tag.missed, .tag.expired { color: var(--warn); }
+.tag.done, .tag.approved { color: var(--accent); } .tag.failed, .error { color: var(--bad); }
+.banner { margin: 0; padding: .75rem max(1rem, calc(50% - 25rem)); background: var(--warn-bg); color: var(--warn); }
+main .banner { padding: .75rem 1rem; border-radius: .5rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2rem; }
+.log { list-style: none; padding: 0; margin: 0; } .log li { padding: .3rem 0; overflow-wrap: anywhere; }
+.log time { display: inline-block; min-width: 9.5rem; font-variant-numeric: tabular-nums; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; } dt { color: var(--quiet); } dd { margin: 0; overflow-wrap: anywhere; }
+.content { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .25rem 1rem 1rem; margin: 1rem 0; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+label { display: block; color: var(--quiet); font-size: .9rem; margin: .75rem 0 .2rem; }
+input, textarea, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); padding: .5rem .75rem; }
+input:not([type=hidden]), textarea { width: 100%; }
+.inline { display: flex; align-items: center; gap: .5rem; } .inline label { margin: 0; flex: none; } .inline input:not([type=hidden]) { width: 8rem; }
+button { cursor: pointer; } button.go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } button.stop { color: var(--bad); border-color: currentColor; }
+button.link { border: 0; background: none; padding: 0; color: var(--quiet); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decide > div { margin-top: .75rem; } details { margin-top: 1rem; } details button { margin-top: .75rem; } summary { cursor: pointer; color: var(--accent); }
+.head { display: flex; justify-content: space-between; align-items: end; margin-bottom: .5rem; } .head h2 { margin-bottom: 0; }
