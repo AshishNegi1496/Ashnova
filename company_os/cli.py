@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import actions, clock, control, lock, nightly, org, owner
+from . import actions, clock, control, lock, nightly, org, owner, research
 from .db import connect, migrate
 
 
@@ -34,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("pause", help="pause the company")
     propose = commands.add_parser("propose", help="put drafts from a JSON file in the approval queue")
     propose.add_argument("file", type=Path)
+    claims = commands.add_parser("add-research", help="add claims and their sources from a JSON file")
+    claims.add_argument("file", type=Path)
     args = parser.parse_args(argv)
 
     folder = data_folder()
@@ -68,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
                 if item.get("scheduled_for"):
                     item["scheduled_for"] = clock.parse(item["scheduled_for"])
                 print(f"Waiting for approval: {actions.propose(conn, **item)} {item['title']}")
+        elif args.command == "add-research":
+            for item in json.loads(args.file.read_text(encoding="utf-8")):
+                print(f"Recorded: {research.add_claim(conn, **item)} {item['statement']}")
     except KeyboardInterrupt:
         pass
     except (ValueError, RuntimeError, OSError, TypeError, lock.AlreadyRunning, actions.Refused) as error:

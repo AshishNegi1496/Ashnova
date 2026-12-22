@@ -19,12 +19,13 @@ a { color: var(--accent); }
 small { font-size: .875rem; }
 .rows { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
 .rows li + li { border-top: 1px solid var(--line); }
-.rows li > * { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem; color: inherit; text-decoration: none; }
+.rows li > a, .rows li > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem; color: inherit; text-decoration: none; }
+.source { display: block; margin-top: .25rem; }
 .rows a:hover b { text-decoration: underline; }
 .rows b { display: block; font-weight: 600; } .rows span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .tag { flex: none; font-size: .85rem; color: var(--quiet); }
-.tag.waiting, .tag.needs_check, .tag.blocked, .tag.missed, .tag.expired { color: var(--warn); }
-.tag.done, .tag.approved { color: var(--accent); } .tag.failed, .error { color: var(--bad); }
+.tag.waiting, .tag.needs_check, .tag.blocked, .tag.missed, .tag.expired, .tag.guess, .tag.disputed { color: var(--warn); }
+.tag.done, .tag.approved, .tag.sourced { color: var(--accent); } .tag.failed, .error { color: var(--bad); }
 .banner { margin: 0; padding: .75rem max(1rem, calc(50% - 25rem)); background: var(--warn-bg); color: var(--warn); }
 main .banner { padding: .75rem 1rem; border-radius: .5rem; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2rem; }

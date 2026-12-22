@@ -2,7 +2,7 @@
 
 Agents do the work and propose anything that would leave the company. The owner decides. Everything is logged.
 
-**Built so far (stage 1):** the approval queue, activity log, pause switch, spending limit, nightly run and owner dashboard. No language model and no outside account is connected yet, so nothing can be sent, published or bought. Most nightly tasks report "Could not start" and say what they need.
+**Built so far (stage 1):** the approval queue, activity log, pause switch, spending limit, nightly run and owner dashboard. **Started (stage 2):** research claims with sources, and the content calendar. No language model and no outside account is connected yet, so nothing can be sent, published or bought. Most nightly tasks report "Could not start" and say what they need.
 
 ## Run it
 
@@ -31,6 +31,7 @@ The night runs only while the worker is running and the computer is awake. It do
 |---|---|
 | `company-os rehearse` | Runs the whole night's plan now |
 | `company-os propose drafts.json` | Puts drafts in the approval queue |
+| `company-os add-research claims.json` | Adds research claims and their sources |
 | `company-os pause` | Pauses everything. Only the dashboard can resume |
 
 Company data lives in `data/`, or in the folder named by `COMPANY_OS_DATA`. It is never committed.

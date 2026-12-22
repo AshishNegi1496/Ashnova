@@ -38,7 +38,7 @@ These are enforced in code:
 - **Agents get a `Desk`, not the database.** It lets them propose, spend within the limit and write notes. It has no approve, resume or budget function. The CEO agent has no extra powers over security.
 - **Nothing is sent twice.** A failure is retried only when a connector is certain nothing went out, up to three times. After an unclear failure or a crash, the owner is asked to check.
 - **Approvals go stale after 72 hours**, counted from the approval or the scheduled time, so a long pause does not release old posts.
-- **Nothing is made up.** A task that lacks something is marked "Could not start" with the reason.
+- **Nothing is made up.** A task that lacks something is marked "Could not start" with the reason. A research claim shows as a guess until a source with a supporting quote is linked, and as disputed if another source contradicts it. The status is worked out from the sources, never typed in. The system does not yet open the link to confirm the quote.
 
 The brief says both "publish approved content" and "approval or scheduled publishing". This system reads it strictly: scheduled items need approval too, and the approval covers the scheduled time.
 
@@ -99,14 +99,20 @@ A failed task does not stop the night. A night the worker missed is recorded as 
 | `actions`, `decisions` | What agents want to do and what the owner decided |
 | `activity_log` | Everything that happened |
 
+### Started (stage 2)
+
+| Tables | Hold |
+|---|---|
+| `claims`, `claim_sources` | Research statements and the quotes for or against them |
+| `content_items` | The calendar. Each item links to the action that publishes it |
+
 ### Planned
 
 Each group is added in the stage that first uses it, so unused tables do not pile up.
 
 | Stage | Tables | Notes |
 |---|---|---|
-| 2 | `sources`, `claims` | Each claim is a guess until it is linked to a source, and carries a confidence level |
-| 2 | `content_items`, `campaigns` | The calendar. Each item links to the action that publishes it |
+| 2 | `campaigns` | Groups calendar items under one goal |
 | 3 | `companies`, `contacts`, `lead_scores`, `deals`, `interactions` | The built-in CRM. Contacts record where their details came from and whether they asked not to be contacted |
 | 4 | `accounts`, `media_assets`, `publications` | Access tokens are encrypted, with the key kept outside the database |
 | 5 | `video_projects`, `video_steps` | One row per pipeline step, so a failed step can be repeated alone |
