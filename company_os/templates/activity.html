@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Activity{% endblock %}
+{% block main %}
+<h1>Activity</h1>
+{% if broken %}<p class="banner">Entry {{ broken }} was altered outside the system. Do not trust the log from there on.</p>
+{% else %}<p class="quiet">Every entry is sealed with the one before it. The seal is intact.</p>{% endif %}
+<ul class="log">{% for e in rows %}<li><time>{{ e.at|when }}</time> {{ e.summary }} <small>{{ names.get(e.actor, e.actor|capitalize) }}</small></li>{% endfor %}</ul>
+{% if rows|length == 100 %}<p><a href="/activity?before={{ rows[-1].id }}">Older</a></p>{% endif %}
+{% endblock %}

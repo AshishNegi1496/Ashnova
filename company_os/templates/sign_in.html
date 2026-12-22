@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · Ashnova</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="narrow"><h1>Ashnova</h1>
+<form method="post" action="/sign-in" class="decide">
+<label for="password">Owner password</label><input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div><button class="go">Sign in</button></div></form></main></body></html>

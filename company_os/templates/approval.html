@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ action.title }}{% endblock %}
+{% block main %}
+<p><a href="/approvals">All approvals</a></p>
+<h1>{{ action.title }}</h1>
+<p><span class="tag {{ action.status }}">{{ action.status|words }}</span></p>
+<dl>
+  <dt>What</dt><dd>{{ kind }}</dd>
+  <dt>To</dt><dd>{{ action.target }}</dd>
+  <dt>When</dt><dd>{% if action.scheduled_for %}{{ action.scheduled_for|when }}{% else %}As soon as you approve{% endif %}</dd>
+  <dt>From</dt><dd>{{ agent }}</dd>
+  <dt>Why</dt><dd>{{ action.reason }}</dd>
+  {% if action.replaces_id %}<dt>Edited from</dt><dd><a href="/approvals/{{ action.replaces_id }}">the earlier version</a></dd>{% endif %}
+  {% if action.result %}<dt>Result</dt><dd>{{ action.result }}</dd>{% endif %}
+</dl>
+<div class="content">
+  {% for key, value in payload.items() %}
+  <h3>{{ key|replace("_", " ")|capitalize }}</h3>
+  <div class="text">{{ value if value is string else value|tojson }}</div>
+  {% endfor %}
+</div>
+
+{% if action.status == "waiting" %}
+{% if not connected %}<p class="quiet">No account is connected for this yet. Approving rehearses it, and nothing is sent.</p>{% endif %}
+<form method="post" action="/approvals/{{ action.id }}/decide" class="decide">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="seen" value="{{ action.content_hash }}">
+  <label for="note">Note, optional</label><input id="note" name="note" maxlength="500">
+  <div><button class="go" name="decision" value="approve">{{ "Approve" if connected else "Approve rehearsal" }}</button> <button name="decision" value="reject">Reject</button></div>
+</form>
+<details>
+  <summary>Edit the text</summary>
+  <form method="post" action="/approvals/{{ action.id }}/edit">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for key, value in payload.items() if value is string %}
+    <label for="f{{ loop.index }}">{{ key|replace("_", " ")|capitalize }}</label>
+    <textarea id="f{{ loop.index }}" name="field:{{ key }}" rows="{{ [value.count("\n") + (value|length // 70) + 1, 2]|max }}">
+{{ value }}</textarea>
+    {% endfor %}
+    <button>Save as a new version</button>
+  </form>
+</details>
+{% elif action.status == "approved" %}
+<form method="post" action="/approvals/{{ action.id }}/cancel"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="stop">Take back approval</button></form>
+{% elif action.status == "needs_check" %}
+<form method="post" action="/approvals/{{ action.id }}/checked" class="decide">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p>The system cannot tell whether this went out. Look at {{ action.target }}, then say which.</p>
+  <div><button name="went_out" value="yes">It went out</button> <button name="went_out" value="no">It did not, send it again</button></div>
+</form>
+{% endif %}
+<h2>History</h2>
+<ul class="log">{% for e in history %}<li><time>{{ e.at|when }}</time> {{ e.summary }}</li>{% endfor %}</ul>
+{% endblock %}
