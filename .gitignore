@@ -1,0 +1,14 @@
+# Private: never commit
+data/
+.env
+.env.*
+*.db
+*.db-*
+*.pem
+*.key
+
+.venv/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
