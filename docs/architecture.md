@@ -45,7 +45,7 @@ The brief says both "publish approved content" and "approval or scheduled publis
 ### What this does not protect against
 
 - Someone with access to the computer and its files can alter the database, and could rebuild the log's seals. Copies of the backups on another machine are the defence, planned for stage 2.
-- The dashboard answers only on the computer it runs on. Opening it to the internet needs HTTPS and is planned with hosting.
+- The dashboard answers only on the computer it runs on. Opening it to the internet needs HTTPS and a longer minimum password (now 6 characters), and is planned with hosting.
 - The worker does one thing at a time, so an approved action can wait for a long task to finish.
 
 ## Agents

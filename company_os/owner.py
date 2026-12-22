@@ -12,7 +12,9 @@ from .db import transaction
 SESSION_LENGTH = timedelta(hours=12)
 LOCK_AFTER = 5
 LOCK_LENGTH = timedelta(minutes=15)
-MIN_PASSWORD = 12
+# Short is acceptable only because the dashboard answers on this computer alone and
+# locks after five wrong tries. Raise it before the dashboard is put online.
+MIN_PASSWORD = 6
 _SCRYPT = {"n": 2**15, "r": 8, "p": 1, "maxmem": 64 * 1024 * 1024}
 
 

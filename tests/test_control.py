@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from company_os import activity, control, owner
+from company_os import activity, cli, control, owner
 from tests.conftest import PASSWORD
 
 
@@ -62,3 +62,11 @@ def test_session_ends(conn, time):
     token = owner.sign_in(conn, PASSWORD)
     owner.set_password(conn, PASSWORD + "2")
     assert owner.session(conn, token) is None
+
+
+def test_set_password_asks_again_after_a_slip(conn, tmp_path, monkeypatch):
+    typed = iter(["short", "simple1", "simple2", "simple1", "simple1"])
+    monkeypatch.setattr(cli.getpass, "getpass", lambda _prompt: next(typed))
+    monkeypatch.setenv("COMPANY_OS_DATA", str(tmp_path))
+    assert cli.main(["set-password"]) == 0
+    assert owner.sign_in(conn, "simple1")

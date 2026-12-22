@@ -42,9 +42,15 @@ def main(argv: list[str] | None = None) -> int:
     conn = ready(folder)
     try:
         if args.command == "set-password":
-            password = getpass.getpass(f"New owner password (at least {owner.MIN_PASSWORD} characters): ")
-            if password != getpass.getpass("Again: "):
-                raise ValueError("the two passwords are different")
+            print("Nothing shows while you type. That is normal.")
+            while True:
+                password = getpass.getpass(f"New owner password (at least {owner.MIN_PASSWORD} characters): ")
+                if len(password) < owner.MIN_PASSWORD:
+                    print("That is too short. Try again.")
+                elif password != getpass.getpass("Again: "):
+                    print("Those two were different. Try again.")
+                else:
+                    break
             owner.set_password(conn, password)
             print("Password set.")
         elif args.command == "web":
